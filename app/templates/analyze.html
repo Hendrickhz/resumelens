@@ -27,13 +27,14 @@
 
 <!-- Analyze Button (placeholder) -->
 <div class="text-center">
+    <form method="POST" action="/analyze/{{ uuid }}/run">
     <button
-        disabled
-        class="bg-indigo-300 cursor-not-allowed text-white font-semibold py-3 px-10 rounded-xl text-sm"
+        type="submit"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-10 rounded-xl text-sm transition-colors"
     >
-        🤖 Analyze with AI — Coming Soon
+        🤖 Analyze with AI
     </button>
-    <p class="text-xs text-gray-400 mt-2">AI analysis will be available in the next update</p>
+</form>
 </div>
 
 <div class="mt-4 text-center">

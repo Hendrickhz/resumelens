@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}ResumeLens — Results{% endblock %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-1">Analysis Results</h1>
+    <p class="text-gray-500 text-sm">Here's how your resume matches the job description.</p>
+</div>
+
+<!-- Match Score -->
+<div class="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+    <h2 class="text-sm font-semibold text-gray-700 mb-4">🎯 Match Score</h2>
+    <div class="flex items-center gap-4">
+        <span class="text-5xl font-bold
+            {% if result.match_score >= 70 %}text-green-500
+            {% elif result.match_score >= 40 %}text-yellow-500
+            {% else %}text-red-500{% endif %}">
+            {{ result.match_score }}%
+        </span>
+        <div class="flex-1">
+            <div class="w-full bg-gray-200 rounded-full h-4">
+                <div class="h-4 rounded-full
+                    {% if result.match_score >= 70 %}bg-green-500
+                    {% elif result.match_score >= 40 %}bg-yellow-500
+                    {% else %}bg-red-500{% endif %}"
+                    style="width: {{ result.match_score }}%">
+                </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">
+                {% if result.match_score >= 70 %}Strong match — great fit for this role
+                {% elif result.match_score >= 40 %}Moderate match — some gaps to address
+                {% else %}Low match — significant gaps identified{% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Summary -->
+<div class="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+    <h2 class="text-sm font-semibold text-gray-700 mb-2">👤 Candidate Summary</h2>
+    <p class="text-gray-600 text-sm leading-relaxed">{{ result.candidate_summary }}</p>
+</div>
+
+<!-- Skills Grid -->
+<div class="grid grid-cols-2 gap-6 mb-6">
+
+    <!-- Matching Skills -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-6">
+        <h2 class="text-sm font-semibold text-gray-700 mb-3">✅ Matching Skills</h2>
+        <div class="flex flex-wrap gap-2">
+            {% for skill in result.matching_skills %}
+                <span class="bg-green-100 text-green-700 text-xs font-medium px-3 py-1 rounded-full">
+                    {{ skill }}
+                </span>
+            {% else %}
+                <p class="text-gray-400 text-xs">No matching skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-6">
+        <h2 class="text-sm font-semibold text-gray-700 mb-3">❌ Missing Skills</h2>
+        <div class="flex flex-wrap gap-2">
+            {% for skill in result.missing_skills %}
+                <span class="bg-red-100 text-red-700 text-xs font-medium px-3 py-1 rounded-full">
+                    {{ skill }}
+                </span>
+            {% else %}
+                <p class="text-gray-400 text-xs">No missing skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<!-- Suggestions -->
+<div class="bg-white rounded-2xl border border-gray-200 p-6 mb-8">
+    <h2 class="text-sm font-semibold text-gray-700 mb-3">💡 Suggestions to Improve</h2>
+    <ol class="space-y-2">
+        {% for suggestion in result.suggestions %}
+            <li class="flex gap-3 text-sm text-gray-600">
+                <span class="text-indigo-500 font-bold">{{ loop.index }}.</span>
+                {{ suggestion }}
+            </li>
+        {% endfor %}
+    </ol>
+</div>
+
+<!-- Actions -->
+<div class="text-center">
+    <a href="/"
+       class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-10 rounded-xl text-sm transition-colors">
+        🔍 Analyze Another Resume
+    </a>
+</div>
+
+{% endblock %}
