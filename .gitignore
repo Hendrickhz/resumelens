@@ -1,2 +1,8 @@
-uploads
+.venv/
+venv/
 .env
+uploads/
+__pycache__/
+*.pyc
+instance/
+.flask_session

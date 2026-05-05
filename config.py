@@ -9,3 +9,4 @@ class Config:
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', 'uploads')
     MAX_CONTENT_LENGTH = 2 * 1024 * 1024
     GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
+    ALLOWED_EXTENSIONS = set(['pdf'])
