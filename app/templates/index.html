@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}ResumeLens — Analyze Your Resume{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-gray-800 mb-3">
+        Analyze Your Resume with AI
+    </h1>
+    <p class="text-gray-500 text-lg">
+        Upload your resume and paste a job description — get an instant match score and actionable feedback.
+    </p>
+</div>
+
+<!-- Upload Card -->
+<div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+        <!-- Resume Upload -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                📄 Resume (PDF only, max 2MB)
+            </label>
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors">
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                    class="hidden"
+                    id="resume-input"
+                    onchange="updateFileLabel(this)"
+                >
+                <label for="resume-input" class="cursor-pointer">
+                    <div class="text-4xl mb-2">📁</div>
+                    <p class="text-gray-500 text-sm" id="file-label">
+                        Click to upload your resume PDF
+                    </p>
+                </label>
+            </div>
+        </div>
+
+        <!-- Job Description -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                💼 Job Description
+            </label>
+            <textarea
+                name="job_description"
+                rows="8"
+                required
+                minlength="50"
+                placeholder="Paste the full job description here..."
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
+            ></textarea>
+            <p class="text-xs text-gray-400 mt-1">Minimum 50 characters</p>
+        </div>
+
+        <!-- Submit -->
+        <button
+            type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors text-sm"
+        >
+            🔍 Analyze My Resume
+        </button>
+
+    </form>
+</div>
+
+<!-- How it works -->
+<div class="mt-12 grid grid-cols-3 gap-6 text-center">
+    <div class="bg-white rounded-xl p-6 border border-gray-200">
+        <div class="text-3xl mb-2">📤</div>
+        <h3 class="font-semibold text-gray-700 text-sm mb-1">Upload Resume</h3>
+        <p class="text-xs text-gray-400">PDF format, up to 2MB</p>
+    </div>
+    <div class="bg-white rounded-xl p-6 border border-gray-200">
+        <div class="text-3xl mb-2">🤖</div>
+        <h3 class="font-semibold text-gray-700 text-sm mb-1">AI Analysis</h3>
+        <p class="text-xs text-gray-400">Powered by Llama 3 via Groq</p>
+    </div>
+    <div class="bg-white rounded-xl p-6 border border-gray-200">
+        <div class="text-3xl mb-2">📊</div>
+        <h3 class="font-semibold text-gray-700 text-sm mb-1">Get Results</h3>
+        <p class="text-xs text-gray-400">Match score + actionable tips</p>
+    </div>
+</div>
+
+<script>
+    function updateFileLabel(input) {
+        const label = document.getElementById('file-label');
+        if (input.files && input.files[0]) {
+            label.textContent = '✅ ' + input.files[0].name;
+            label.classList.add('text-indigo-600', 'font-medium');
+        }
+    }
+</script>
+
+{% endblock %}
