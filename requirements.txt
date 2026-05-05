@@ -2,3 +2,4 @@ flask
 python-dotenv
 pdfplumber
 groq
+flask-sqlalchemy

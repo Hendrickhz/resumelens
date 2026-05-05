@@ -9,4 +9,6 @@ class Config:
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', 'uploads')
     MAX_CONTENT_LENGTH = 2 * 1024 * 1024
     GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
-    ALLOWED_EXTENSIONS = set(['pdf'])
+    ALLOWED_EXTENSIONS = {'pdf'}
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///resumelens.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
