@@ -30,12 +30,9 @@ def index():
             flash('Invalid file format', 'error')
             return redirect(url_for('main.index'))
 
-        if len(job_description) == 0:
-            flash('Job description is empty', 'error')
+        if len(job_description) < 50:
+            flash('Job description must be at least 50 characters.', 'error')
             return redirect(url_for('main.index'))
-        # elif len(job_description) > 500:
-        #     flash('Job description is too long', 'error')
-        #     return redirect(url_for('main.index'))
 
         if not 'session_id' in session:
             session['session_id'] = str(uuid.uuid4())
@@ -58,6 +55,9 @@ def analyze(uuid):
         flash(error, 'error')
         return redirect(url_for('main.index'))
 
+    text_path = os.path.join(current_app.config['UPLOAD_FOLDER'], f"{uuid}.txt")
+    with open(text_path, 'w', encoding='utf-8') as f:
+        f.write(text)
     job_description = session.get('job_description')
     return render_template('analyze.html', uuid=uuid, resume_text =text, job_description=job_description)
 
@@ -67,17 +67,26 @@ def allowed_file(filename):
 
 @main.route('/analyze/<uuid>/run', methods=['POST'])
 def run_analysis(uuid):
-    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], f"{uuid}.pdf")
-    if not os.path.exists(filepath):
-        flash('Resume file not found. Please upload again.', 'error')
+    # get everything from session — no file reading needed
+    text_path = os.path.join(current_app.config['UPLOAD_FOLDER'], f"{uuid}.txt")
+    if not os.path.exists(text_path):
+        flash('Session expired. Please upload again.', 'error')
         return redirect(url_for('main.index'))
 
-    resume_text, error = extract_text_from_pdf(filepath)
-    if error:
-        flash(error, 'error')
-        return redirect(url_for('main.index'))
-
+    with open(text_path, 'r', encoding='utf-8') as f:
+        resume_text = f.read()
     job_description = session.get('job_description')
+
+    # delete text file and pdf after reading
+    os.remove(text_path)
+    pdf_path = os.path.join(current_app.config['UPLOAD_FOLDER'], f"{uuid}.pdf")
+    if os.path.exists(pdf_path):
+        os.remove(pdf_path)
+
+    if not resume_text:
+        flash('Session expired. Please upload again.', 'error')
+        return redirect(url_for('main.index'))
+
     if not job_description:
         flash('Session expired. Please upload again.', 'error')
         return redirect(url_for('main.index'))

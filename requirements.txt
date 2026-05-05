@@ -3,3 +3,4 @@ python-dotenv
 pdfplumber
 groq
 flask-sqlalchemy
+gunicorn
