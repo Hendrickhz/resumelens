@@ -4,8 +4,6 @@ from flask import current_app
 
 
 def analyze_resume(resume_text, job_description):
-    client = Groq(api_key=current_app.config['GROQ_API_KEY'])
-
     prompt = f"""
    You are an expert technical recruiter and career coach.
 
@@ -28,6 +26,7 @@ def analyze_resume(resume_text, job_description):
    """
 
     try:
+        client = Groq(api_key=current_app.config['GROQ_API_KEY'])
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[{"role": "user", "content": prompt}],

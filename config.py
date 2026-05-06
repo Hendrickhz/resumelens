@@ -12,3 +12,5 @@ class Config:
     ALLOWED_EXTENSIONS = {'pdf'}
     SQLALCHEMY_DATABASE_URI = 'sqlite:///resumelens.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    MAX_RESUME_LENGTH = 12000
+    MAX_JOB_DESC_LENGTH = 8000
